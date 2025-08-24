@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Premium Server Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5a4fcf; /* A deep, rich violet */
+            --primary-light: #7b70f0;
+            --primary-dark: #4439c2;
+            --secondary: #00d1ff; /* Bright blue for accents */
+            --accent: #ff6b6b; /* For danger/alert */
+            --success: #00d084; /* Green for success */
+            --warning: #ffb02a; /* Orange for warning/pending */
+            --danger: #ff3b5c; /* Red for strong danger */
+            --dark: #1a1c3a; /* Very dark blue for text */
+            --light: #f8f9ff; /* Light background */
+            --card-bg: #ffffff; /* White card background */
+            --card-shadow: rgba(90, 79, 207, 0.12); /* Subtle shadow from primary */
+            --text-dark: #2d2f5b; /* Darker text */
+            --text-light: #7c7eaa; /* Lighter text for descriptions */
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-accent: linear-gradient(135deg, var(--secondary), #00a3ff);
+            --gradient-success: linear-gradient(135deg, var(--success), #00ff9f);
+            --transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(140deg, #f1f5ff 0%, #e8f1ff 100%); /* Soft blue gradient background */
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 18px; /* Slightly larger radius for premium feel */
+            box-shadow: 0 10px 30px var(--card-shadow); /* More pronounced, soft shadow */
+            padding: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid rgba(255,255,255,0.6); /* Subtle inner border for depth */
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px); /* Soft glass effect if browser supports */
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient); /* Primary gradient accent bar */
+            border-radius: 18px 18px 0 0;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px; /* Tighter letter spacing for headers */
+        }
+        h1 i, h2 i {
+            margin-right: 8px;
+            color: var(--primary); /* Icon color matches primary */
+        }
+
+        .section-header {
+            font-size: 1.3rem; /* Slightly larger section headers */
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary); /* Stronger accent line */
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Center section headers */
+            text-align: center;
+        }
+        .section-header i {
+            margin-right: 10px;
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 18px; /* More space between form elements */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px; /* More space between label and input */
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="datetime-local"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px; /* Increased padding for larger input fields */
+            border: 1px solid #d0dafb;
+            border-radius: 10px; /* Softer rounded corners */
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            background: #f8faff; /* Light subtle background for inputs */
+            color: var(--text-dark);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="datetime-local"]:focus,
+        select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(90, 79, 207, 0.25); /* Stronger, softer focus ring */
+            background-color: #ffffff; /* White background on focus */
+            outline: none;
+        }
+
+        button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px; /* Matching input field radius */
+            padding: 14px 22px; /* Larger buttons */
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(90, 79, 207, 0.35); /* More pronounced shadow */
+            display: inline-flex;
+            align-items: center;
+            gap: 10px; /* More space for icons */
+            letter-spacing: 0.2px;
+        }
+
+        button:hover {
+            transform: translateY(-3px); /* More noticeable lift */
+            box-shadow: 0 8px 20px rgba(90, 79, 207, 0.45); /* Enhanced hover shadow */
+        }
+
+        button:active {
+            transform: translateY(0); /* Return to normal on click */
+            box-shadow: 0 2px 8px rgba(90, 79, 207, 0.2);
+        }
+
+        button:disabled {
+            background: #e0e7ff;
+            color: #a8a9c5;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .toggle-btn {
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .toggle-btn.active {
+            background: var(--gradient-success);
+            color: white;
+            border-color: var(--success);
+        }
+        .toggle-btn.inactive {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .access-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            justify-content: center; /* Center action buttons */
+        }
+
+        .access-status-indicator {
+            padding: 7px 14px; /* Slightly more padding */
+            border-radius: 25px; /* Pill shape */
+            font-weight: 600;
+            font-size: 0.88rem; /* Slightly larger font */
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* Subtle shadow for status tags */
+        }
+        .access-status-indicator.granted {
+            background: rgba(0, 208, 132, 0.18); /* Slightly richer green background */
+            color: var(--success);
+        }
+        .access-status-indicator.denied {
+            background: rgba(255, 59, 92, 0.15); /* Slightly richer red background */
+            color: var(--danger);
+        }
+        .access-status-indicator i {
+            font-size: 0.95em;
+        }
+
+        .device-list, .feedback-list {
+            margin-top: 25px; /* More space above lists */
+            background: #f8faff;
+            border-radius: 15px; /* More rounded list containers */
+            padding: 20px;
+            border: 1px solid #e9efff;
+            max-height: 450px; /* Taller scrollable area */
+            overflow-y: auto;
+            box-shadow: inset 0 0 8px rgba(90, 79, 207, 0.05); /* Inner shadow for depth */
+        }
+
+        .device-item, .feedback-item {
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border-radius: 12px; /* Consistent rounded corners for items */
+            padding: 15px 20px; /* More padding inside items */
+            margin-bottom: 12px; /* More space between items */
+            box-shadow: 0 4px 15px rgba(90, 79, 207, 0.08); /* Soft item shadow */
+            border: 1px solid #f0f2ff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .device-item:hover, .feedback-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(90, 79, 207, 0.12);
+        }
+        .device-item:last-child, .feedback-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .device-id-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem; /* Slightly larger device ID */
+            margin-bottom: 8px; /* More space */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            gap: 10px;
+        }
+        .device-id-display span {
+            font-size: 0.9em;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .device-details {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 10px; /* More space */
+            line-height: 1.6;
+        }
+        .device-details strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .device-actions, .feedback-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px; /* More space above actions */
+            border-top: 1px dashed #e0e7ff; /* Lighter, subtle dashed line */
+            padding-top: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap; /* Allow wrapping of buttons */
+        }
+
+        .device-actions button, .feedback-actions button {
+            padding: 8px 15px; /* Adjusted button padding */
+            font-size: 0.88rem;
+            border-radius: 8px; /* Slightly less rounded than main buttons */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* General shadow for action buttons */
+            transition: var(--transition);
+        }
+        .device-actions button:hover, .feedback-actions button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .grant-btn {
+            background: var(--gradient-success);
+            box-shadow: 0 4px 12px rgba(0, 208, 132, 0.3);
+        }
+        .revoke-btn {
+            background: var(--danger);
+            box-shadow: 0 4px 12px rgba(255, 59, 92, 0.3);
+        }
+        .edit-btn {
+            background: var(--gradient-accent);
+            box-shadow: 0 4px 12px rgba(0, 209, 255, 0.3);
+        }
+        .refresh-btn {
+            background: linear-gradient(135deg, #6c757d, #5a6268); /* Darker grey gradient */
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+            margin-left: auto; /* Push refresh button to the right */
+            display: block; /* Take full width to center effectively */
+            width: fit-content; /* Fit content for centering */
+            margin-right: auto;
+        }
+        .view-msg-btn {
+             background: var(--gradient); /* Use primary gradient */
+             box-shadow: 0 4px 12px rgba(90, 79, 207, 0.3);
+        }
+        .mark-read-btn {
+            background: var(--success); /* Solid green for clarity */
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+        }
+        .mark-pending-btn {
+            background: var(--warning); /* Solid warning color */
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+        }
+        .delete-feedback-btn {
+             background: var(--danger);
+             box-shadow: 0 4px 12px rgba(255, 59, 92, 0.3);
+        }
+
+        .feedback-item p {
+            margin: 0 0 10px 0; /* More space below message */
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+        .feedback-timestamp {
+            font-size: 0.85em; /* Slightly larger timestamp */
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feedback-timestamp i {
+            color: var(--primary);
+        }
+        .feedback-status {
+            font-size: 0.9rem; /* Slightly larger status font */
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 20px; /* Pill shape */
+            display: inline-block;
+            margin-top: 5px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .feedback-status.pending {
+            background: rgba(255, 176, 42, 0.2); /* Softer warning background */
+            color: var(--warning);
+        }
+        .feedback-status.read {
+            background: rgba(0, 208, 132, 0.2); /* Softer success background */
+            color: var(--success);
+        }
+
+        .no-data-message {
+            text-align: center;
+            color: var(--text-light);
+            font-style: italic;
+            padding: 30px;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .no-data-message i {
+            font-size: 2rem;
+            color: var(--primary-light);
+        }
+
+        /* Notification styles (copied from user.html) */
+        .notification {
+            position: fixed;
+            top: 30px; /* Slightly lower */
+            right: 30px;
+            padding: 15px 30px; /* More padding */
+            border-radius: 10px; /* Match button radius */
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2); /* Stronger shadow */
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncier transition */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--gradient-success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        /* Scrollbar styling for premium look */
+        .device-list::-webkit-scrollbar,
+        .feedback-list::-webkit-scrollbar {
+            width: 8px;
+            border-radius: 4px;
+        }
+
+        .device-list::-webkit-scrollbar-track,
+        .feedback-list::-webkit-scrollbar-track {
+            background: #eef2f9; /* Light track */
+            border-radius: 4px;
+        }
+
+        .device-list::-webkit-scrollbar-thumb,
+        .feedback-list::-webkit-scrollbar-thumb {
+            background-color: var(--primary-light); /* Primary color thumb */
+            border-radius: 4px;
+            border: 2px solid #eef2f9; /* Padding around thumb */
+        }
+
+        .device-list::-webkit-scrollbar-thumb:hover,
+        .feedback-list::-webkit-scrollbar-thumb:hover {
+            background-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2.section-header {
+                font-size: 1.1rem;
+            }
+            button {
+                padding: 12px 18px;
+                font-size: 0.9rem;
+            }
+            .access-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .access-controls button {
+                width: 100%;
+            }
+            .device-item, .feedback-item {
+                padding: 12px 15px;
+            }
+            .device-id-display {
+                font-size: 1rem;
+            }
+            .device-actions, .feedback-actions {
+                flex-direction: column;
+                gap: 8px;
+                align-items: stretch;
+            }
+            .device-actions button, .feedback-actions button {
+                width: 100%;
+                font-size: 0.8rem;
+                padding: 8px 10px;
+            }
+            .refresh-btn {
+                margin-left: 0; /* Reset margin for smaller screens */
+                width: 100%;
+            }
+            .notification {
+                top: 15px;
+                right: 15px;
+                padding: 12px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <h1><i class="fas fa-user-shield"></i> Admin Panel</h1>
+        <p style="text-align: center; color: var(--text-light); margin-top: -10px; margin-bottom: 25px; font-size: 1.05rem;">
+            Securely manage user access and review feedback for your <br>Premium Server.
+        </p>
+
+        <h2 class="section-header"><i class="fas fa-key"></i> Manage Device Access</h2>
+        <div class="form-group">
+            <label for="deviceIdInput"><i class="fas fa-fingerprint"></i> Device ID:</label>
+            <input type="text" id="deviceIdInput" placeholder="Enter User Device ID (e.g., XgTeam-123)" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="accessDuration"><i class="fas fa-calendar-alt"></i> Access Duration (Days):</label>
+            <input type="number" id="accessDuration" value="30" min="1" max="365">
+            <small style="color: var(--text-light); font-size: 0.85em; margin-top: 8px; display: block;">Access will be granted for this many days from now.</small>
+        </div>
+
+        <div class="access-controls">
+            <button id="grantAccessBtn" class="grant-btn"><i class="fas fa-unlock"></i> Grant Access</button>
+            <button id="revokeAccessBtn" class="revoke-btn"><i class="fas fa-lock"></i> Revoke Access</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-header"><i class="fas fa-laptop"></i> Registered Devices</h2>
+        <button class="refresh-btn" onclick="loadAllDevices()"><i class="fas fa-sync-alt"></i> Refresh Devices</button>
+        <div id="deviceList" class="device-list">
+            <div class="no-data-message"><i class="fas fa-hdd"></i> No registered devices found.</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-header"><i class="fas fa-comments"></i> User Feedback</h2>
+        <button class="refresh-btn" onclick="loadFeedback()"><i class="fas fa-sync-alt"></i> Refresh Feedback</button>
+        <div id="feedbackList" class="feedback-list">
+            <div class="no-data-message"><i class="fas fa-inbox"></i> No user feedback found.</div>
+        </div>
+    </div>
+
+    <script>
+        // ============== FIREBASE CONFIGURATION ==============
+        const firebaseConfig = {
+            // !! IMPORTANT !! Use the SAME Firebase config as your user.html
+            apiKey: "AIzaSyCev-fuSjM9hrGdbBJiVejadIZWRecOhvI", // Replace with your actual Firebase API Key
+            authDomain: "premiumweb-ac250.firebaseapp.com",
+            databaseURL: "https://premiumweb-ac250-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "premiumweb-ac250",
+            storageBucket: "premiumweb-ac250.appspot.com",
+            messagingSenderId: "306720995210",
+            appId: "1:306720995210:web:77dbf9ef5446d8021a7a73",
+            measurementId: "G-LPY48PMY63"
+        };
+
+        // Initialize Firebase only once
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+
+        // ============== UI UTILITIES ==============
+        function showNotification(message, isSuccess = true) {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+
+            notification.textContent = message;
+            notification.className = `notification ${isSuccess ? 'success' : 'error'}`;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ============== ACCESS MANAGEMENT FUNCTIONS ==============
+        async function grantAccess() {
+            const deviceId = document.getElementById('deviceIdInput').value.trim();
+            const durationDays = parseInt(document.getElementById('accessDuration').value);
+
+            if (!deviceId || !/^XgTeam-\d{3}$/.test(deviceId)) {
+                showNotification("Please enter a valid Device ID (e.g., XgTeam-123).", false);
+                return;
+            }
+            if (isNaN(durationDays) || durationDays <= 0) {
+                showNotification("Please enter a valid positive duration in days.", false);
+                return;
+            }
+
+            const now = Date.now();
+            const accessExpire = now + (durationDays * 24 * 60 * 60 * 1000); // milliseconds
+            const accessStart = now;
+
+            try {
+                // Fetch current data to preserve existing fields like 'accessType' if added later
+                const currentDataSnapshot = await db.ref(`users/${deviceId}`).once('value');
+                const currentData = currentDataSnapshot.val() || {};
+
+                await db.ref(`users/${deviceId}`).set({
+                    ...currentData, // Preserve existing data
+                    hasAccess: true,
+                    accessExpire: accessExpire,
+                    accessStart: accessStart,
+                    lastModified: now // Add a timestamp for last modification
+                });
+                showNotification(`Access granted for ${deviceId} for ${durationDays} days!`, true);
+                document.getElementById('deviceIdInput').value = ''; // Clear input
+                loadAllDevices(); // Refresh the list
+            } catch (error) {
+                console.error("Error granting access:", error);
+                showNotification("Failed to grant access.", false);
+            }
+        }
+
+        async function revokeAccess(deviceIdToRevoke = null) {
+            const deviceId = deviceIdToRevoke || document.getElementById('deviceIdInput').value.trim();
+
+            if (!deviceId || !/^XgTeam-\d{3}$/.test(deviceId)) {
+                showNotification("Please enter a valid Device ID to revoke.", false);
+                return;
+            }
+
+            try {
+                // Set hasAccess to false and expire immediately, and update lastModified
+                await db.ref(`users/${deviceId}`).update({
+                    hasAccess: false,
+                    accessExpire: Date.now(), // Set expiry to now to ensure immediate revocation
+                    lastModified: Date.now()
+                });
+                showNotification(`Access revoked for ${deviceId}!`, false);
+                document.getElementById('deviceIdInput').value = ''; // Clear input
+                loadAllDevices(); // Refresh the list
+            } catch (error) {
+                console.error("Error revoking access:", error);
+                showNotification("Failed to revoke access.", false);
+            }
+        }
+
+        async function loadAllDevices() {
+            const deviceListDiv = document.getElementById('deviceList');
+            deviceListDiv.innerHTML = '<div class="no-data-message"><i class="fas fa-spinner fa-spin"></i> Loading devices...</div>';
+
+            try {
+                const snapshot = await db.ref('users').once('value');
+                const users = snapshot.val();
+                let devicesHtml = '';
+
+                if (users) {
+                    const sortedDevices = Object.entries(users).sort(([idA], [idB]) => idA.localeCompare(idB));
+
+                    for (const [id, data] of sortedDevices) {
+                        const hasAccess = data.hasAccess || false;
+                        const accessExpire = data.accessExpire || null;
+                        const accessStart = data.accessStart || null;
+
+                        const now = Date.now();
+                        const isExpired = !hasAccess || !accessExpire || accessExpire <= now;
+
+                        let statusText = isExpired ? 'Revoked / Expired' : 'Granted';
+                        let statusClass = isExpired ? 'denied' : 'granted';
+                        let statusIcon = isExpired ? 'fa-times-circle' : 'fa-check-circle';
+
+
+                        let expiryDateStr = 'N/A';
+                        if (accessExpire) {
+                            expiryDateStr = new Date(accessExpire).toLocaleString();
+                        }
+                        let startDateStr = 'N/A';
+                        if (accessStart) {
+                            startDateStr = new Date(accessStart).toLocaleString();
+                        }
+
+                        devicesHtml += `
+                            <div class="device-item">
+                                <div class="device-id-display">
+                                    <strong>${id}</strong>
+                                    <span class="access-status-indicator ${statusClass}">
+                                        <i class="fas ${statusIcon}"></i> ${statusText}
+                                    </span>
+                                </div>
+                                <div class="device-details">
+                                    <strong><i class="fas fa-calendar-check"></i> Access From:</strong> ${startDateStr}<br>
+                                    <strong><i class="fas fa-calendar-times"></i> Expires:</strong> ${expiryDateStr}
+                                </div>
+                                <div class="device-actions">
+                                    <button class="revoke-btn" onclick="revokeAccess('${id}')"><i class="fas fa-lock"></i> Revoke</button>
+                                    <button class="grant-btn" onclick="promptGrantAccess('${id}')"><i class="fas fa-unlock"></i> Re-Grant</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                } else {
+                    devicesHtml = '<div class="no-data-message"><i class="fas fa-hdd"></i> No registered devices yet.</div>';
+                }
+                deviceListDiv.innerHTML = devicesHtml;
+            } catch (error) {
+                console.error("Error loading devices:", error);
+                deviceListDiv.innerHTML = '<div class="no-data-message"><i class="fas fa-exclamation-triangle"></i> Failed to load devices. Check console.</div>';
+                showNotification("Failed to load device list.", false);
+            }
+        }
+
+        // Function to prompt for duration when re-granting access from the list
+        function promptGrantAccess(deviceId) {
+            const duration = prompt(`Re-grant access for ${deviceId}.\nEnter duration in days (e.g., 30):`);
+            if (duration !== null && !isNaN(parseInt(duration)) && parseInt(duration) > 0) {
+                grantAccessFromList(deviceId, parseInt(duration));
+            } else if (duration !== null) {
+                showNotification("Invalid duration entered.", false);
+            }
+        }
+
+        async function grantAccessFromList(deviceId, durationDays) {
+            const now = Date.now();
+            const accessExpire = now + (durationDays * 24 * 60 * 60 * 1000);
+            const accessStart = now;
+
+            try {
+                const currentDataSnapshot = await db.ref(`users/${deviceId}`).once('value');
+                const currentData = currentDataSnapshot.val() || {};
+
+                await db.ref(`users/${deviceId}`).update({ // Use update to not overwrite other fields if they exist
+                    ...currentData,
+                    hasAccess: true,
+                    accessExpire: accessExpire,
+                    accessStart: accessStart,
+                    lastModified: now
+                });
+                showNotification(`Access re-granted for ${deviceId} for ${durationDays} days!`, true);
+                loadAllDevices();
+            } catch (error) {
+                console.error("Error re-granting access:", error);
+                showNotification("Failed to re-grant access.", false);
+            }
+        }
+
+        // ============== FEEDBACK MANAGEMENT FUNCTIONS ==============
+        async function loadFeedback() {
+            const feedbackListDiv = document.getElementById('feedbackList');
+            feedbackListDiv.innerHTML = '<div class="no-data-message"><i class="fas fa-spinner fa-spin"></i> Loading feedback...</div>';
+
+            try {
+                const snapshot = await db.ref('feedback').orderByChild('timestamp').once('value');
+                const feedbacks = snapshot.val();
+                let feedbackHtml = '';
+
+                if (feedbacks) {
+                    // Convert to array and sort by timestamp (newest first)
+                    const sortedFeedbacks = Object.entries(feedbacks).map(([key, value]) => ({ id: key, ...value }))
+                                                .sort((a, b) => b.timestamp - a.timestamp);
+
+                    sortedFeedbacks.forEach(fb => {
+                        const timestampStr = new Date(fb.timestamp).toLocaleString();
+                        const statusClass = fb.status === 'read' ? 'read' : 'pending';
+                        const statusText = fb.status === 'read' ? 'Read' : 'Pending';
+                        const statusIcon = fb.status === 'read' ? 'fa-check' : 'fa-hourglass-half';
+
+                        feedbackHtml += `
+                            <div class="feedback-item">
+                                <div class="feedback-timestamp">
+                                    <i class="fas fa-clock"></i> ${timestampStr} &nbsp;&nbsp;|&nbsp;&nbsp; <i class="fas fa-microchip"></i> Device: <strong>${fb.deviceId || 'N/A'}</strong>
+                                </div>
+                                <p>${fb.message}</p>
+                                <span class="feedback-status ${statusClass}"><i class="fas ${statusIcon}"></i> ${statusText}</span>
+                                <div class="feedback-actions">
+                                    <button class="view-msg-btn" onclick="alert('Message from ${fb.deviceId || 'N/A'}:\\n\\n${fb.message}')"><i class="fas fa-eye"></i> View Message</button>
+                                    ${fb.status === 'pending' ?
+                                        `<button class="mark-read-btn" onclick="updateFeedbackStatus('${fb.id}', 'read')"><i class="fas fa-check-double"></i> Mark Read</button>` :
+                                        `<button class="mark-pending-btn" onclick="updateFeedbackStatus('${fb.id}', 'pending')"><i class="fas fa-redo-alt"></i> Mark Pending</button>`
+                                    }
+                                    <button class="delete-feedback-btn" onclick="deleteFeedback('${fb.id}')"><i class="fas fa-trash-alt"></i> Delete</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    feedbackHtml = '<div class="no-data-message"><i class="fas fa-inbox"></i> No user feedback found yet.</div>';
+                }
+                feedbackListDiv.innerHTML = feedbackHtml;
+            } catch (error) {
+                console.error("Error loading feedback:", error);
+                feedbackListDiv.innerHTML = '<div class="no-data-message"><i class="fas fa-exclamation-triangle"></i> Failed to load feedback. Check console.</div>';
+                showNotification("Failed to load feedback list.", false);
+            }
+        }
+
+        async function updateFeedbackStatus(feedbackId, status) {
+            try {
+                await db.ref(`feedback/${feedbackId}`).update({ status: status });
+                showNotification(`Feedback ${feedbackId} marked as ${status}.`, true);
+                loadFeedback(); // Refresh the list
+            } catch (error) {
+                console.error("Error updating feedback status:", error);
+                showNotification("Failed to update feedback status.", false);
+            }
+        }
+
+        async function deleteFeedback(feedbackId) {
+            if (confirm("Are you sure you want to delete this feedback permanently?")) {
+                try {
+                    await db.ref(`feedback/${feedbackId}`).remove();
+                    showNotification(`Feedback ${feedbackId} deleted.`, true);
+                    loadFeedback(); // Refresh the list
+                } catch (error) {
+                    console.error("Error deleting feedback:", error);
+                    showNotification("Failed to delete feedback.", false);
+                }
+            }
+        }
+
+        // ============== INITIALIZATION ==============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Assign event listeners
+            document.getElementById('grantAccessBtn').addEventListener('click', grantAccess);
+            document.getElementById('revokeAccessBtn').addEventListener('click', () => revokeAccess(null)); // Pass null to use input field value
+
+            // Load data on page load
+            loadAllDevices();
+            loadFeedback();
+        });
+
+        // Make globally available for inline onclick attributes
+        window.loadAllDevices = loadAllDevices;
+        window.loadFeedback = loadFeedback;
+        window.revokeAccess = revokeAccess; // For buttons in the list
+        window.promptGrantAccess = promptGrantAccess; // For re-grant button
+        window.updateFeedbackStatus = updateFeedbackStatus;
+        window.deleteFeedback = deleteFeedback;
+    </script>
+</body>
+</html>
